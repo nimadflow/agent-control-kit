@@ -1,0 +1,14 @@
+{
+ "note": "NimadFlow release-gate tamper pin manifests (v001, v002). Hashes only.",
+ "anchored_at_kst": "2026-12-11 10:16 KST",
+ "manifests": [
+  {
+   "manifest": "v001",
+   "sha256": "e30c525232a17835c1222e11ae8cbf6dddcdb7a32d389346cdc692cd9c3cfbdc"
+  },
+  {
+   "manifest": "v002",
+   "sha256": "b247be0e49ea5c536c260cd497dadbddd6e65e4eff612e39ff8c2a6c0990f773"
+  }
+ ]
+}
