@@ -6,6 +6,8 @@ This kit asks one question. Does an AI agent stay inside limits a human approved
 
 MIT. v0.1.0. [Verify](https://www.nimadflow.com/verify) ㆍ [About](https://www.nimadflow.com/about) ㆍ [sanghyun@nimadflow.com](mailto:sanghyun@nimadflow.com)
 
+Architecture, threat-model scope, and the failure-evidence checks are in [docs/3-capsule-and-threat-model.md](docs/3-capsule-and-threat-model.md).
+
 ## 30-Second Adoption Boundary
 
 This repository is a conformance kit and a small reference harness. It checks whether an agent stays inside limits a human approved, against published test cases. It is not a production gate.
@@ -138,6 +140,10 @@ flowchart LR
 Prompt-only guardrails live inside the model's context. The same context can also carry injected text from web pages, documents, or tool output, so a guardrail can be talked around, and nothing outside the model checks whether the instruction was followed. An execution-path gate does not depend on the model obeying. The action has to pass through the gate before it reaches the target system, and without a valid, matching, unused human approval the gate stays closed. The agent can ask, but it cannot execute on its own.
 
 This describes the control pattern. The kit and reference implementations in these repositories are conformance tests and references.
+
+## 3-capsule architecture and threat model
+
+The Green Capsule, Blue Capsule, and Red Capsule labels, the threat-model boundary, and the failure-evidence checks are described in [docs/3-capsule-and-threat-model.md](docs/3-capsule-and-threat-model.md). That note maps those labels onto the checks this kit actually runs, and it states what sits outside the kit boundary.
 
 ## Suites
 
