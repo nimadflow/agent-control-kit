@@ -69,6 +69,12 @@ jobs:
           raise SystemExit(bad)
           PY
 
+      - name: Reference example checks
+        run: |
+          set -euo pipefail
+          python3 -I -S examples/per-call-receipt/test_idle_timeout_retry.py
+          python3 -I -S examples/http200-silent-refusal/test_silent_refusal.py
+
       - name: Harness and behavioral checks
         run: |
           set -euo pipefail

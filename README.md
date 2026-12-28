@@ -246,6 +246,14 @@ checks out this kit at a pinned ref and runs the self-check on every push and pu
 To point it at your own implementation of the five harness tests, uncomment the
 `--adapter mymodule:MyAdapter` line described in that file.
 
+## Reference examples
+
+Two example folders sit next to the GitHub Actions workflow.
+
+[`examples/per-call-receipt`](examples/per-call-receipt) records a released line before the effect and an outcome line after it. A retry reuses the caller-chosen operation id. Run `python3 -I -S examples/per-call-receipt/test_idle_timeout_retry.py`. A passing run is 12 of 12.
+
+[`examples/http200-silent-refusal`](examples/http200-silent-refusal) denies a provider refusal that still arrived as HTTP 200. Run `python3 -I -S examples/http200-silent-refusal/test_silent_refusal.py`. A passing run is 82 of 82.
+
 ## Security reports and contributions
 
 See [SECURITY.md](SECURITY.md) to report a problem privately, and
