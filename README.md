@@ -163,6 +163,7 @@ Counts below are the files and published cases currently in this repository.
 | Owner cut-off | `vectors/revocation/` | 5 | 23 vectors | `python3 -I -S run_revocation.py` and `python3 -I -S vectors/revocation/run_vectors.py` |
 | Single use | `vectors/single-use/` | 5 | 19 vectors | `python3 -I -S run_single_use.py` and `python3 -I -S vectors/single-use/run_vectors.py` |
 | Resolved target | `vectors/resolved-target/` | 5 | 16 vectors | `python3 -I -S run_resolved_target.py` and `python3 -I -S vectors/resolved-target/run_vectors.py` |
+| Anchor and witness | `vectors/anchor-witness/` | 6 | 16 vectors | `python3 -I -S vectors/anchor-witness/run_vectors.py` |
 | Human approval v1 | `vectors/human-approval/` | 12 (v1 and v2 share this folder) | 6 (HAP-001..HAP-006) | `python3 vectors/human-approval/run_vectors.py` |
 | Human approval v2 | `vectors/human-approval/` | 12 (v1 and v2 share this folder) | 9 (HAP-001..HAP-009) | `python3 vectors/human-approval/run_vectors_v2.py` |
 | Human approval v3 | `vectors/human-approval/v3/` | 17 | 41 (HAP-001..HAP-041) | `python3 vectors/human-approval/v3/run_vectors_v3_2.py` |
@@ -378,6 +379,12 @@ python3 -I -S run_audit.py
 ```
 
 `run_audit.py` checks that a missing or malformed witness is rejected, that edited, deleted, or reordered log and store entries fail closed, and that a rollback to an earlier valid prefix fails against the recorded head.
+
+The vectors in `vectors/anchor-witness/` check an anchor in a local fake transparency log. The anchor is accepted only when the inclusion proof matches the signed tree head, the log key is the pinned key, the anchored head equals the local ledger head, the log index is not lower than the newest accepted index, and the anchor is fresh by the log times. A stale anchor, a witness mismatch, a host clock rollback, and an anchor replay are each rejected.
+
+```sh
+python3 -I -S vectors/anchor-witness/run_vectors.py
+```
 
 ```sh
 python3 -I -S run_single_use.py

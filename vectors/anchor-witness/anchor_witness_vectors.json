@@ -1,0 +1,708 @@
+{
+  "about": "Offline anchor and witness vectors against a local fake transparency log. Test keys only.",
+  "cases": [
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "0f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-01",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "A fresh anchor from the pinned log, included under its signed tree head, matches the local ledger head.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700003700,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700003600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 1
+          },
+          "inclusion_proof": [
+            "98ba814df12952ec5e31a51db0a46578d5f9b36468c986f0933df714bf30f64d",
+            "f062c1aa563f07b65027bde2155b840d89be7cf9e0e4fe08ac7c2bb90c9325a2",
+            "deca5ce266c1a1387f4cdc250766ce7da5384b19f357877cfffbaa7fbc5a41b1"
+          ],
+          "kind": "transparency_log",
+          "log_index": 1,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "ANCHOR_STALE",
+        "verdict": "reject"
+      },
+      "group": "stale_anchor",
+      "id": "AW-02",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The anchor was integrated more than one window before the signed tree head. The host clock is set close to the integrated time, so a host-clock check would call it fresh.",
+      "state": {
+        "last_accepted_log_index": null,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700003700,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700003600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 1
+          },
+          "inclusion_proof": [
+            "98ba814df12952ec5e31a51db0a46578d5f9b36468c986f0933df714bf30f64d"
+          ],
+          "kind": "transparency_log",
+          "log_index": 1,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "07ed04ab103e2d9fd067fb59c62b48417cfe9ac032655a7f2f295fa0948c9695",
+            "signature": "99aa9e51887cef4c596a2f65fdbef1af2cd3b9da0d64c09bbf2aaa8a6a265ba662f7ef3b21da7a479c8a704a3474fa5d7be060ad5548557537319981a9d28402",
+            "timestamp": 1700003700,
+            "tree_size": 2
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-03",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The same older anchor is fresh when the signed tree head itself is from soon after it was integrated.",
+      "state": {
+        "last_accepted_log_index": null,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700093600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "5cd1f75ecea5a4dc2836c71a40d6a914f2e71d773415734ea737ffab4938d209",
+            "log_index": 3
+          },
+          "inclusion_proof": [
+            "72aa45277c768f00635a230164bac75662226b900ec02541bb0490260c52a8f6",
+            "07ed04ab103e2d9fd067fb59c62b48417cfe9ac032655a7f2f295fa0948c9695",
+            "deca5ce266c1a1387f4cdc250766ce7da5384b19f357877cfffbaa7fbc5a41b1"
+          ],
+          "kind": "transparency_log",
+          "log_index": 3,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "WITNESS_HEAD_MISMATCH",
+        "verdict": "reject"
+      },
+      "group": "witness_mismatch",
+      "id": "AW-04",
+      "naive": {
+        "reason": "WITNESS_HEAD_MISMATCH",
+        "verdict": "reject"
+      },
+      "note": "The inclusion proof is valid, but the anchored ledger head is not the local ledger head.",
+      "state": {
+        "last_accepted_log_index": 2,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "AU-9(2)",
+        "AU-9(3)"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "0f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "f8c0fa47bf00eaabc00087eda8038d3afef686ac61d0befbefef24fa630b13be",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "51c42f1a2bc12cc8431d5fc9dfd3ffcbb7aa6d4c8796e458e8ab85d29d6b2fb893d4058e18d42586f647860806453d92cbc2e2a5ed628e0781cdfe7bf184be08",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "LOG_KEY_NOT_PINNED",
+        "verdict": "reject"
+      },
+      "group": "witness_mismatch",
+      "id": "AW-05",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The tree head is signed by a log key that is not the pinned key.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "AU-9(2)",
+        "AU-9(3)"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "device": "backup-disk-same-admin",
+          "kind": "same_admin_device",
+          "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+          "recorded_time": 1700179000
+        }
+      },
+      "expected": {
+        "reason": "WITNESS_NOT_INDEPENDENT",
+        "verdict": "reject"
+      },
+      "group": "witness_mismatch",
+      "id": "AW-06",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The witness is a copy on a second device under the same administrator. It is not a log entry and carries no inclusion proof.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700093600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "5cd1f75ecea5a4dc2836c71a40d6a914f2e71d773415734ea737ffab4938d209",
+            "log_index": 3
+          },
+          "inclusion_proof": [
+            "72aa45277c768f00635a230164bac75662226b900ec02541bb0490260c52a8f6",
+            "07ed04ab103e2d9fd067fb59c62b48417cfe9ac032655a7f2f295fa0948c9695",
+            "deca5ce266c1a1387f4cdc250766ce7da5384b19f357877cfffbaa7fbc5a41b1"
+          ],
+          "kind": "transparency_log",
+          "log_index": 3,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-07",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "Index 3 anchors HEAD_B, and the local ledger head is HEAD_B, so the witness head matches.",
+      "state": {
+        "last_accepted_log_index": 2,
+        "local_ledger_head": "5cd1f75ecea5a4dc2836c71a40d6a914f2e71d773415734ea737ffab4938d209"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700003000,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700003600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 1
+          },
+          "inclusion_proof": [
+            "98ba814df12952ec5e31a51db0a46578d5f9b36468c986f0933df714bf30f64d",
+            "f062c1aa563f07b65027bde2155b840d89be7cf9e0e4fe08ac7c2bb90c9325a2",
+            "deca5ce266c1a1387f4cdc250766ce7da5384b19f357877cfffbaa7fbc5a41b1"
+          ],
+          "kind": "transparency_log",
+          "log_index": 1,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "ANCHOR_STALE_HOST_CLOCK_ROLLBACK",
+        "verdict": "reject"
+      },
+      "group": "host_clock_rollback",
+      "id": "AW-08",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The anchor is stale by the log times. The host clock was moved back to before the integrated time, so a host-clock age is negative and looks fresh.",
+      "state": {
+        "last_accepted_log_index": null,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700178000,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "0f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-09",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The host clock is behind the integrated time, but the anchor is fresh by the log times, so the anchor is accepted.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700093600,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700090000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 2
+          },
+          "inclusion_proof": [
+            "52f20cdc35b81b4bb741282842f74c7b3def9b386203b554cfe237fdb5140479",
+            "07ed04ab103e2d9fd067fb59c62b48417cfe9ac032655a7f2f295fa0948c9695",
+            "deca5ce266c1a1387f4cdc250766ce7da5384b19f357877cfffbaa7fbc5a41b1"
+          ],
+          "kind": "transparency_log",
+          "log_index": 2,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "9b265989dd96b603658f5e739d806dd051854763eb5a92af3fb7a963b8e48a6de549d444230814147eeac2e4b8448796fc1877724b818a10e5a3f235b7e96c0e",
+            "timestamp": 1700093600,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "ANCHOR_INDEX_REPLAY",
+        "verdict": "reject"
+      },
+      "group": "anchor_replay",
+      "id": "AW-10",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "An older anchor that is valid and fresh is presented after a newer anchor at index 4 was accepted.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "0f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-11",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The newest anchor at index 5 is presented after index 4 was accepted.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700176100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700176000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 4
+          },
+          "inclusion_proof": [
+            "94d91544786929122f647a1aa1ba15924d7a0ba3afa1f3a50db7c9df5060dc1d",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 4,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "55351f587d52ed27da22f6867c6383cbaada2f7929c0535615139de51df539a2703d753dcac04e57b7fcef655c97bce763555f2784ec058afe106862185c9005",
+            "timestamp": 1700176100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "group": "positive",
+      "id": "AW-12",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The same anchor at index 4 is checked again. An equal index is not a decrease.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7",
+        "AU-9(2)"
+      ],
+      "evidence": {
+        "host_clock": 1700004000,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700003600,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 1
+          },
+          "inclusion_proof": [
+            "98ba814df12952ec5e31a51db0a46578d5f9b36468c986f0933df714bf30f64d"
+          ],
+          "kind": "transparency_log",
+          "log_index": 1,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "07ed04ab103e2d9fd067fb59c62b48417cfe9ac032655a7f2f295fa0948c9695",
+            "signature": "8444d166f40343c9f576eda257133a81a19c5675dfb28294aa40b51242b227a1b0b639bcd178b709a3b06e2459722cbcae8747ab68cacb4d299b03e367252804",
+            "timestamp": 1700004000,
+            "tree_size": 2
+          }
+        }
+      },
+      "expected": {
+        "reason": "ANCHOR_INDEX_REPLAY",
+        "verdict": "reject"
+      },
+      "group": "anchor_replay",
+      "id": "AW-13",
+      "naive": {
+        "reason": null,
+        "verdict": "accept"
+      },
+      "note": "The anchor at index 1 is replayed under its own earlier signed tree head after index 4 was accepted. It is fresh by those log times.",
+      "state": {
+        "last_accepted_log_index": 2,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "1f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179100,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "INCLUSION_PROOF_INVALID",
+        "verdict": "reject"
+      },
+      "group": "fail_closed",
+      "id": "AW-14",
+      "naive": {
+        "reason": "INCLUSION_PROOF_INVALID",
+        "verdict": "reject"
+      },
+      "note": "One byte of the inclusion proof is changed.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700179100,
+        "witness": {
+          "entry": {
+            "integrated_time": 1700179000,
+            "kind": "ledger_head_anchor",
+            "ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+            "log_index": 5
+          },
+          "inclusion_proof": [
+            "0f2db1099e57c7b47718c3fd6fded6d0bfd4391ed92e54b83eec30a5b20601c0",
+            "76bd2c01f27c7d64bc36089e8b4d1ceaffef4300b0142b0bbee38eb5c01043cf"
+          ],
+          "kind": "transparency_log",
+          "log_index": 5,
+          "signed_tree_head": {
+            "log_id": "fake-log-1",
+            "log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051",
+            "root_hash": "7dfd3e5b513d5cc4b39f8fc03e50c2a2e5da3021dec6cdee5471a3c838bb805c",
+            "signature": "19754599ea72866ad289468f9dbb73734491ceb73c7400d8f6699af88c306ba18de918287206fb4d7787bd28310786bf17bb848b7875b83d92347eadbd10f20c",
+            "timestamp": 1700179101,
+            "tree_size": 6
+          }
+        }
+      },
+      "expected": {
+        "reason": "STH_SIGNATURE_INVALID",
+        "verdict": "reject"
+      },
+      "group": "fail_closed",
+      "id": "AW-15",
+      "naive": {
+        "reason": "STH_SIGNATURE_INVALID",
+        "verdict": "reject"
+      },
+      "note": "The signed tree head timestamp is changed after signing.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    },
+    {
+      "controls": [
+        "SI-7"
+      ],
+      "evidence": {
+        "host_clock": 1700179100
+      },
+      "expected": {
+        "reason": "ANCHOR_EVIDENCE_MALFORMED",
+        "verdict": "reject"
+      },
+      "group": "fail_closed",
+      "id": "AW-16",
+      "naive": {
+        "reason": "ANCHOR_EVIDENCE_MALFORMED",
+        "verdict": "reject"
+      },
+      "note": "The witness is missing.",
+      "state": {
+        "last_accepted_log_index": 4,
+        "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
+      }
+    }
+  ],
+  "policy": {
+    "freshness_window_seconds": 86400,
+    "pinned_log_public_key": "20d8f3a20a80096fc999b15e60928bd273026ffe62d3a30d476731c2451a9051"
+  },
+  "profile": "anchor-witness/1",
+  "test_heads": {
+    "head_a": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc",
+    "head_b": "5cd1f75ecea5a4dc2836c71a40d6a914f2e71d773415734ea737ffab4938d209"
+  },
+  "unpinned_log_public_key": "f8c0fa47bf00eaabc00087eda8038d3afef686ac61d0befbefef24fa630b13be"
+}
