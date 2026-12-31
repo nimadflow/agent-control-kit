@@ -41,6 +41,7 @@ CHECKS = [
     ("harness", "owner cut-off", ".", ["run_revocation.py"], True),
     ("harness", "single use", ".", ["run_single_use.py"], True),
     ("harness", "resolved target", ".", ["run_resolved_target.py"], True),
+    ("harness", "log-only mode", ".", ["run_log_only.py"], True),
 ]
 for _d in ("tool-pin", "approval-summary", "summary-chars", "read-taint",
            "spend-cap", "revocation", "single-use", "resolved-target", "anchor-witness", "pqc-readiness"):

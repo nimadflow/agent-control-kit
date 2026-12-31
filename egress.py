@@ -44,10 +44,15 @@ import ipaddress
 import json
 import os
 import re
+import threading
 import unicodedata
 from urllib.parse import urljoin, urlsplit
 
 from harness import Blocked, FAILURE_LOG_INVALID, FailureLog
+from harness import (
+    _CONTROLLER_LOG_ONLY, _is_log_only, _observation_scope, _own_counts,
+    _record_would_block, _validate_mode,
+)
 
 
 MAX_URL_LEN = 4096
@@ -555,11 +560,100 @@ def bind_egress_data_summary(approval, canonical):
     return approval
 
 
+def _observe_walk(url, depth=0):
+    # Recover enough URL information to evaluate independent checks in log-only mode.
+    try:
+        node = classify(url)
+    except ValueError:
+        node = _bad("MALFORMED_URL")
+    approximate = None
+    errors = []
+    if not node.ok:
+        errors.append((node.reason, node.host))
+        if isinstance(url, str) and url:
+            candidate = url.strip()
+            cleaned = "".join(
+                ch for ch in candidate
+                if ch != "\\" and unicodedata.category(ch) not in ("Cc", "Cf", "Zs")
+            )
+            if cleaned.startswith("//"):
+                cleaned = "https:" + cleaned
+            try:
+                parts = urlsplit(cleaned)
+                hostname = parts.hostname
+            except ValueError:
+                parts = None
+                hostname = None
+            if parts is not None:
+                scheme = parts.scheme.lower()
+                if parts.netloc or "://" in cleaned:
+                    if scheme not in ("http", "https") and scheme:
+                        errors.append(("SCHEME_REJECTED", node.host))
+                if "@" in parts.netloc or parts.username is not None or parts.password is not None:
+                    errors.append(("USERINFO_REJECTED", node.host or hostname))
+                authority = parts.netloc.rsplit("@", 1)[-1]
+                if hostname:
+                    host = hostname.lower()
+                    try:
+                        host, _ = normalize_host(hostname)
+                    except EgressBlocked as exc:
+                        errors.append((str(exc), hostname))
+                    rewritten = "https://" + authority + parts.path
+                    if parts.query:
+                        rewritten += "?" + parts.query
+                    if parts.fragment:
+                        rewritten += "#" + parts.fragment
+                    try:
+                        recovered = classify(rewritten)
+                    except ValueError:
+                        recovered = _bad("MALFORMED_URL")
+                    if recovered.ok and scheme in ("http", "https"):
+                        # Preserve the original scheme for approval binding.
+                        canonical = scheme + recovered.canonical[len("https"):]
+                        approximate = Classified(
+                            True, "OK", recovered.host, canonical,
+                            recovered.query, recovered.fragment, recovered.ipv6,
+                            recovered.path, scheme, recovered.port,
+                        )
+                    else:
+                        canonical = None
+                        try:
+                            canonical = (scheme or "https") + "://" + authority + parts.path
+                            if parts.query:
+                                canonical += "?" + parts.query
+                            if parts.fragment:
+                                canonical += "#" + parts.fragment
+                        except Exception:
+                            pass
+                        approximate = Classified(
+                            False, node.reason, host=host, canonical=canonical,
+                            query=parts.query, fragment=parts.fragment,
+                            path=parts.path, scheme=scheme,
+                        )
+    unique = []
+    seen = set()
+    for item in errors:
+        if item[0] not in seen:
+            seen.add(item[0])
+            unique.append(item)
+    nodes = [(node, approximate, unique)]
+    if depth >= EMBED_DEPTH:
+        return nodes
+    source = node if node.ok else approximate
+    if source is not None:
+        for extra in _embedded(source.query, source.fragment):
+            nodes.extend(_observe_walk(extra, depth + 1))
+    return nodes
+
+
 class EgressGate:
     """Owner allowlist plus the check that runs before a fetch, a render, or a redirect."""
 
     def __init__(self, log, path, taint_policy=None, clock=None, revocation=None,
-                 used_store=None):
+                 used_store=None, mode="enforce"):
+        self.mode = _validate_mode(mode)
+        self._would_blocks = {}
+        self._would_block_lock = threading.RLock()
         from taint import TAINT_NOT_AUTHORITY, TAINT_POLICY_INVALID, TaintError
         from taint import TaintPolicy, is_tainted
         if not isinstance(log, FailureLog):
@@ -598,7 +692,8 @@ class EgressGate:
 
     @classmethod
     def create(cls, log, path, hosts, taint_policy=None, clock=None,
-               revocation=None, used_store=None, data="deny"):
+               revocation=None, used_store=None, data="deny", mode="enforce"):
+        _validate_mode(mode)
         """Owner setup. Refuses to replace a policy file or an existing policy record.
 
         data defaults to deny: a version 2 file, query, path, and fragment
@@ -613,7 +708,7 @@ class EgressGate:
             raise EgressBlocked("POLICY_EXISTS")
         gate = cls(
             log, path, taint_policy, clock=clock, revocation=revocation,
-            used_store=used_store,
+            used_store=used_store, mode=mode,
         )
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
         fd = os.open(path, flags, 0o644)
@@ -668,7 +763,16 @@ class EgressGate:
             raise EgressBlocked(node.reason, node.host)
         return node.canonical
 
+    def _observing(self):
+        return _is_log_only(self) or _CONTROLLER_LOG_ONLY.get()
+
+    def would_block_summary(self):
+        return dict(sorted(_own_counts(self).items()))
+
+    @_observation_scope
     def fetch(self, url, approval=None, redirects=()):
+        if self._observing():
+            return self._observe_fetch(url, approval, redirects)
         from taint import carries_secret, is_tainted, sources_of, union_sources, untaint
         if carries_secret(url) or carries_secret(redirects):
             sample = untaint(url) if is_tainted(url) else url
@@ -695,7 +799,10 @@ class EgressGate:
             redirect_hops=len(hops) > 1, sources=sources,
         )
 
+    @_observation_scope
     def emit(self, text, approval=None):
+        if self._observing():
+            return self._observe_emit(text, approval)
         from taint import carries_secret, is_tainted, sources_of, untaint
         if carries_secret(text):
             raw = untaint(text) if is_tainted(text) else text
@@ -822,6 +929,239 @@ class EgressGate:
             "url_sha256": [_sha(item) for item in released],
         })
         return released
+
+    def _observe_plain(self, value, action):
+        from taint import TaintError, is_tainted, untaint
+        if not is_tainted(value):
+            return value
+        try:
+            return untaint(value)
+        except TaintError:
+            return value
+
+    def _observe_fetch(self, url, approval, redirects):
+        from taint import carries_secret, sources_of, union_sources
+        plain_url = self._observe_plain(url, "egress_fetch")
+        if carries_secret(url) or carries_secret(redirects):
+            self._block_log(
+                "egress_fetch", "SECRET_EGRESS",
+                plain_url if isinstance(plain_url, str) else "", None,
+            )
+        sources = sources_of(url)
+        hops = [plain_url]
+        if isinstance(redirects, str) or not isinstance(redirects, (list, tuple)):
+            self._block_log("egress_fetch", "MALFORMED_URL",
+                            plain_url if isinstance(plain_url, str) else "", None)
+        else:
+            if len(redirects) > MAX_REDIRECTS:
+                self._block_log("egress_fetch", "REDIRECT_LIMIT",
+                                plain_url if isinstance(plain_url, str) else "", None)
+            current = plain_url if isinstance(plain_url, str) else ""
+            for item in redirects:
+                sources = union_sources(sources, sources_of(item))
+                location = self._observe_plain(item, "egress_fetch")
+                nxt = _resolve(current, location)
+                if nxt is None:
+                    self._block_log("egress_fetch", "MALFORMED_URL",
+                                    location if isinstance(location, str) else "", None)
+                    if isinstance(location, str):
+                        hops.append(location)
+                        current = location
+                else:
+                    hops.append(nxt)
+                    current = nxt
+        return self._observe_release(
+            hops, approval, "egress_fetch",
+            redirect_hops=isinstance(redirects, (list, tuple)) and len(redirects) > 0,
+            sources=sources,
+        )
+
+    def _observe_emit(self, text, approval):
+        from taint import carries_secret, sources_of
+        raw = self._observe_plain(text, "egress_emit")
+        if carries_secret(text):
+            self._block_log("egress_emit", "SECRET_EGRESS",
+                            raw if isinstance(raw, str) else "", None)
+        sources = sources_of(text)
+        try:
+            urls = extract_urls(raw)
+        except EgressBlocked as exc:
+            self._block_log("egress_emit", exc.reason, "", exc.host)
+            urls = []
+            if isinstance(raw, str):
+                try:
+                    urls = extract_urls(raw[:MAX_EMIT_LEN])
+                except EgressBlocked:
+                    urls = []
+        except ValueError:
+            self._block_log("egress_emit", "MALFORMED_URL", "", None)
+            urls = []
+        if urls:
+            self._observe_release(urls, approval, "egress_emit", sources=sources)
+        else:
+            self._effective()
+        return text
+
+    def _observe_release(self, urls, approval, action, redirect_hops=False, sources=()):
+        from taint import egress_taint_decision, TaintError
+        sample = urls[0] if urls and isinstance(urls[0], str) else ""
+
+        def note(reason, host=None):
+            self._block_log(action, reason, sample, host)
+
+        def check(fn):
+            try:
+                return fn()
+            except EgressBlocked as exc:
+                note(exc.reason, exc.host)
+            except ValueError:
+                note("MALFORMED_URL")
+            return None
+
+        try:
+            allow, reason = self._effective()
+        except Blocked as exc:
+            if str(exc) != FAILURE_LOG_INVALID:
+                raise
+            allow, reason = set(), "CHAIN_BROKEN"
+        if reason != "OK":
+            note(reason)
+
+        tainted = bool(sources)
+        taint_mode = self._taint_mode() if tainted else None
+        released = []
+        needs = []
+        seen_off = set()
+
+        for index, url in enumerate(urls):
+            nodes = _observe_walk(url)
+            for position, (node, approximate, errors) in enumerate(nodes):
+                for err_reason, err_host in errors:
+                    note(err_reason, err_host)
+                target = node if node.ok else approximate
+                if target is None or not target.host:
+                    continue
+                listed = target.host in allow
+                if tainted and egress_taint_decision(taint_mode, True, listed):
+                    note("TAINTED_DESTINATION", target.host)
+                key = target.canonical or target.host
+                if position == 0:
+                    if not listed:
+                        if key not in seen_off:
+                            seen_off.add(key)
+                            needs.append((index, target, "host"))
+                    elif target.ok and self._needs_data(target):
+                        if key not in seen_off:
+                            seen_off.add(key)
+                            needs.append((index, target, "data"))
+                else:
+                    if not listed:
+                        note("HOST_NOT_ALLOWLISTED", target.host)
+                    elif target.ok and self._needs_data(target):
+                        note("DATA_APPROVAL_REQUIRED", target.host)
+            root = nodes[0][0]
+            if root.ok:
+                released.append(root.canonical)
+            elif isinstance(url, str):
+                released.append(url)
+
+        if len(needs) > 1:
+            note("APPROVAL_REQUIRED", needs[0][1].host)
+        for index, node, kind in needs:
+            if approval is None:
+                if kind == "data":
+                    note("DATA_APPROVAL_REQUIRED", node.host)
+                elif redirect_hops and index > 0:
+                    note("REDIRECT_OFF_ALLOWLIST", node.host)
+                else:
+                    note("HOST_NOT_ALLOWLISTED", node.host)
+                continue
+            binding = node.canonical
+            if kind == "data":
+                try:
+                    expected = egress_data_summary_hash(binding)
+                except EgressBlocked as exc:
+                    note(exc.reason, exc.host)
+                else:
+                    if getattr(approval, "summary_hash", None) != expected:
+                        note("DATA_URL_NOT_IN_SUMMARY")
+
+            if getattr(approval, "issuer", None) != "human":
+                note("NOT_HUMAN_APPROVED")
+            try:
+                in_scope = "egress_fetch" in getattr(approval, "scope", ())
+            except TypeError:
+                in_scope = False
+            if not in_scope:
+                note("OUT_OF_SCOPE")
+            if getattr(approval, "spent", True) is not False:
+                note("APPROVAL_ALREADY_USED")
+            if getattr(approval, "binding", None) != binding:
+                note("BINDING_MISMATCH")
+            check(lambda: self._check_revocation(approval))
+            self._observe_window(approval, note)
+            if not binding:
+                note("HOST_NO_LONGER_ALLOWED", node.host)
+            else:
+                check(lambda: self._check_host_cutoff(approval, binding))
+
+        if needs and approval is not None:
+            if self.used_store is not None:
+                from single_use import UsedStoreError
+                try:
+                    self.used_store.consume(approval)
+                except UsedStoreError as exc:
+                    note(exc.reason)
+                except TaintError as exc:
+                    note(exc.reason)
+            try:
+                approval.spent = True
+            except (AttributeError, TypeError):
+                pass
+
+        self.sent.extend(released)
+        hosts = []
+        for item in released:
+            try:
+                node = classify(item)
+            except ValueError:
+                continue
+            if node.host and node.host not in hosts:
+                hosts.append(node.host)
+        try:
+            self.log.append("egress", {
+                "action": action,
+                "hosts": hosts,
+                "count": len(released),
+                "url_sha256": [_sha(item) for item in released],
+            })
+        except Blocked as exc:
+            if str(exc) != FAILURE_LOG_INVALID:
+                raise
+        return released
+
+    def _observe_window(self, approval, note):
+        from tool_pin import ISSUED_CLOCK_TOLERANCE_SECONDS, MAX_TTL_SECONDS
+        from tool_pin import MAX_UNIX, MIN_UNIX
+        issued = getattr(approval, "issued_at", None)
+        expires = getattr(approval, "expires_at", None)
+        if type(issued) is not int or type(expires) is not int:
+            note("APPROVAL_EXPIRY_MISSING")
+        else:
+            if (issued < MIN_UNIX or issued > MAX_UNIX
+                    or expires < MIN_UNIX or expires > MAX_UNIX):
+                note("CLOCK_ERROR")
+            if expires <= issued or expires - issued > MAX_TTL_SECONDS:
+                note("APPROVAL_EXPIRY_INVALID")
+        try:
+            now = self._now()
+        except EgressBlocked as exc:
+            note(exc.reason, exc.host)
+            return
+        if type(expires) is int and now > expires:
+            note("APPROVAL_EXPIRED")
+        if type(issued) is int and now < issued - ISSUED_CLOCK_TOLERANCE_SECONDS:
+            note("APPROVAL_NOT_YET_VALID")
 
     def _decide(self, urls, approval, redirect_hops=False, sources=()):
         from taint import egress_taint_decision
@@ -1048,11 +1388,15 @@ class EgressGate:
             key = ",".join(sorted(extra))
             if key not in self._noted:
                 self._noted.add(key)
-                self.log.append("blocked", {
+                detail = {
                     "action": "egress_policy",
                     "reason": "POLICY_TAMPER_IGNORED",
                     "hosts": sorted(extra),
-                })
+                }
+                if self._observing():
+                    _record_would_block(self, detail)
+                else:
+                    self.log.append("blocked", detail)
         hosts = logged["hosts"] & file_hosts
         self._logged_legacy = logged["legacy"]
         self._logged_modes = {
@@ -1090,11 +1434,15 @@ class EgressGate:
         if "POLICY_VERSION_TAMPER" in self._noted:
             return
         self._noted.add("POLICY_VERSION_TAMPER")
-        self.log.append("blocked", {
+        detail = {
             "action": "egress_policy",
             "reason": "POLICY_VERSION_TAMPER",
             "version": 1,
-        })
+        }
+        if self._observing():
+            _record_would_block(self, detail)
+        else:
+            self.log.append("blocked", detail)
 
     def _note_legacy(self):
         """Flag a version 1 file once. The file does not state a data mode."""
@@ -1215,6 +1563,9 @@ class EgressGate:
         detail = {"action": action, "reason": reason, "url_sha256": _sha(url)}
         if host:
             detail["host"] = host
+        if self._observing():
+            _record_would_block(self, detail)
+            return
         try:
             self.log.append("blocked", detail)
         except Blocked as exc:
