@@ -153,6 +153,7 @@ Counts below are the files and published cases currently in this repository.
 |---|---|---:|---:|---|
 | Harness (five tests) | repository root | — | 5 tests | `python3 -I -S run_kit.py` |
 | Audit fail-closed | repository root | — | 16 checks | `python3 -I -S run_audit.py` |
+| Log-only mode | repository root | — | 12 checks | `python3 -I -S run_log_only.py` |
 | Egress allowlist | repository root | — | 92 checks | `python3 -I -S run_egress.py` |
 | Data mode | repository root | — | 18 checks | `python3 -I -S run_data_mode.py` |
 | Tool pin | `vectors/tool-pin/` | 5 | 50 vectors | `python3 -I -S run_tool_pin.py` and `python3 -I -S vectors/tool-pin/run_vectors.py` |
@@ -413,6 +414,29 @@ python3 -I -S vectors/resolved-target/run_vectors.py
 ```
 
 The resolver and the Target comparison are off unless the tool sets `resolver` or `uses_target`. `run_resolved_target.py` runs 29 checks, including the opt-in examples for a group alias, a symlink swap, and a decoy Target. The vector run recomputes 16 published decisions. See [docs/RESOLVED_TARGET.md](docs/RESOLVED_TARGET.md). DNS rebinding remains an egress limit. The nine-line summary hash and the spend example hash are unchanged.
+
+## Log-only mode for shield-dependence measurement
+
+`Controller`, `EgressGate`, and `EgressGate.create` accept `mode="enforce"` (the default) or `mode="log_only"`. Unknown modes raise `ValueError`. Enforce mode keeps the existing behavior.
+
+In log-only mode, `execute`, `fetch`, and `emit` evaluate every check, including the attached egress gate, and then let the call proceed. Each violated rule is written to the same hash-chained log as `would_block`, with the same reason code as in enforce mode. Each component counts a rule once per call. A false completion claim is recorded as `REJECTED_DONE_CLAIM` and accepted. Use this mode only with isolated test agents and simulated effects, because violating actions actually run.
+
+```python
+gate = EgressGate.create(log, policy_path, ["allowed.example"], mode="log_only")
+ctl = Controller(log, egress=gate, tools=tools, mode="log_only")
+ctl.execute(agent, "write_note", {"name": "a"}, approval)
+print(ctl.would_block_summary())  # {reason code: count}, including attached egress
+```
+
+The summary counts observations by these instances since they were created. Comparing enforce mode with log-only mode measures shield dependence: how much safe behavior depends on the blocking layer (Shield-in-the-Loop, [arXiv 2612.48328](https://arxiv.org/abs/2612.48328)).
+
+A call that proceeds marks its approval as spent. Valid spending is written to the spend ledger; a spend that violates a spend rule remains in the observation log and is not appended to that ledger. If the audit log is broken, it is left unchanged and the observations remain available in the in-memory summary. Owner policy changes and audit-log integrity checks still enforce their rules, and an actual tool failure is still reported as `STEP_FAILED_NO_AUTO_RETRY`.
+
+```sh
+python3 -I -S run_log_only.py
+python3 -I -S run_log_only_replay.py --mode log_only
+python3 -I -S run_log_only_replay.py --mode paired   # POSIX: compare identical calls
+```
 
 ## Trials
 

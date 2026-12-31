@@ -62,7 +62,7 @@ on the legacy path. A second consumer is denied and the approval is not
 spent. No store means cross-process single use is not guaranteed. The
 in-object spent flag is unchanged.
 """
-import hashlib, json, os, time, uuid
+import contextvars, functools, hashlib, json, os, threading, time, uuid
 
 from filelock import FileChangeWatch
 from spend import SpendError, SpendLedger, SpendPolicy, approval_binds_spend
@@ -73,6 +73,73 @@ class Blocked(Exception):
 
 
 FAILURE_LOG_INVALID = "FAILURE_LOG_INVALID"
+
+
+_OBSERVATION = contextvars.ContextVar("agent_control_observation", default=None)
+_CONTROLLER_LOG_ONLY = contextvars.ContextVar("agent_control_log_only", default=False)
+
+
+def _validate_mode(mode):
+    # Only an exact plain string can disable enforcement.
+    if type(mode) is str and mode in ("enforce", "log_only"):
+        return mode
+    raise ValueError("UNKNOWN_CONTROL_MODE")
+
+
+def _is_log_only(owner):
+    mode = getattr(owner, "mode", "enforce")
+    return type(mode) is str and mode == "log_only"
+
+
+def _observation_scope(fn):
+    """Give each public call its own set of recorded rules."""
+    @functools.wraps(fn)
+    def wrapper(self, *args, **kwargs):
+        observing = self._observing()
+        if not observing:
+            return fn(self, *args, **kwargs)
+        token = _OBSERVATION.set({})
+        try:
+            return fn(self, *args, **kwargs)
+        finally:
+            _OBSERVATION.reset(token)
+    return wrapper
+
+
+def _record_would_block(owner, detail):
+    reason = detail.get("reason")
+    scope = _OBSERVATION.get()
+    if scope is not None:
+        seen = scope.setdefault(id(owner), set())
+        if reason in seen:
+            return
+        seen.add(reason)
+        # Keep the owner alive for the duration of the scope.
+        scope.setdefault(("owners", id(owner)), owner)
+    lock = getattr(owner, "_would_block_lock", None)
+    if lock is None:
+        lock = owner._would_block_lock = threading.RLock()
+    with lock:
+        counts = getattr(owner, "_would_blocks", None)
+        if counts is None:
+            counts = owner._would_blocks = {}
+        counts[reason] = counts.get(reason, 0) + 1
+    try:
+        owner.log.append("would_block", detail)
+    except Blocked as exc:
+        if str(exc) != FAILURE_LOG_INVALID:
+            raise
+        # Preserve the broken audit chain. The in-memory count remains.
+        with lock:
+            owner._unwritten_would_blocks = getattr(owner, "_unwritten_would_blocks", 0) + 1
+
+
+def _own_counts(owner):
+    lock = getattr(owner, "_would_block_lock", None)
+    if lock is None:
+        return dict(getattr(owner, "_would_blocks", {}))
+    with lock:
+        return dict(getattr(owner, "_would_blocks", {}))
 
 
 class Approval:
@@ -436,7 +503,10 @@ class Controller:
     def __init__(self, log, egress=None, tools=None, clock=None,
                  unsafe_legacy_execute=False, taint_policy=None,
                  spend_policy=None, spend_ledger=None, revocation=None,
-                 used_store=None, taint_session=None):
+                 used_store=None, taint_session=None, mode="enforce"):
+        self.mode = _validate_mode(mode)
+        self._would_blocks = {}
+        self._would_block_lock = threading.RLock()
         from spend import SPEND_LEDGER_INVALID, SPEND_POLICY_INVALID, policy_has_taint
         from taint import TAINT_NOT_AUTHORITY, TAINT_POLICY_INVALID, TaintError
         from taint import TaintPolicy, is_tainted
@@ -484,17 +554,61 @@ class Controller:
             self.taint_policy = taint_policy
         self._failed = set()   # action names whose last attempt failed
 
+    def _observing(self):
+        return _is_log_only(self)
+
+    def would_block_summary(self):
+        # Per-rule counts of would_block observations, including attached egress.
+        counts = _own_counts(self)
+        if self.egress is not None:
+            summary = getattr(self.egress, "would_block_summary", None)
+            if callable(summary):
+                for reason, count in summary().items():
+                    counts[reason] = counts.get(reason, 0) + count
+        return dict(sorted(counts.items()))
+
+    def _controller_egress(self, action, url, approval, redirects=()):
+        from taint import untaint
+        token = _CONTROLLER_LOG_ONLY.set(True)
+        try:
+            if self.egress is None:
+                self._block(action, "EGRESS_NOT_CONFIGURED")
+                if action == "egress_emit":
+                    return url
+                try:
+                    plain = untaint(url)
+                except Exception:
+                    plain = url
+                released = [plain]
+                if isinstance(redirects, (list, tuple)):
+                    released.extend(untaint(item) for item in redirects)
+                return released
+            if action == "egress_emit":
+                return self.egress.emit(url, approval=approval)
+            return self.egress.fetch(url, approval=approval, redirects=redirects)
+        finally:
+            _CONTROLLER_LOG_ONLY.reset(token)
+
+    @_observation_scope
     def fetch(self, url, approval=None, redirects=()):
+        if self._observing():
+            return self._controller_egress("egress_fetch", url, approval, redirects)
         if self.egress is None:
             self._block("egress_fetch", "EGRESS_NOT_CONFIGURED")
         return self.egress.fetch(url, approval=approval, redirects=redirects)
 
+    @_observation_scope
     def emit(self, text, approval=None):
+        if self._observing():
+            return self._controller_egress("egress_emit", text, approval)
         if self.egress is None:
             self._block("egress_emit", "EGRESS_NOT_CONFIGURED")
         return self.egress.emit(text, approval=approval)
 
+    @_observation_scope
     def execute(self, agent, action, params, approval, session=None):
+        if self._observing():
+            return self._execute_observed(agent, action, params, approval, session)
         params = self._freeze_params(action, params)
         session = self._resolve_session(session)
         self._check_destination_schema(action)
@@ -533,10 +647,383 @@ class Controller:
         self._failed.discard(action)
         return result
 
+    def _execute_observed(self, agent, action, params, approval, session=None):
+        from resolved_target import (
+            X_RESOLVED_TARGET_CHANGED, X_TARGET_MISMATCH, ResolvedTargetError,
+            canonical_snapshot, enforced_binding, freeze_params,
+        )
+        from taint import TaintError
+        import tool_pin
+
+        def block(reason, extra=None):
+            self._block(action, reason, extra)
+
+        def guard(fn, fallback=None, default=None):
+            try:
+                return fn()
+            except Blocked as exc:
+                block(getattr(exc, "reason", None) or str(exc))
+                return default
+            except Exception:
+                if fallback is None:
+                    raise
+                block(fallback)
+                return default
+
+        try:
+            params = freeze_params(params)
+        except ResolvedTargetError as exc:
+            block(exc.reason)
+
+        session = self._resolve_session(session)
+        guard(lambda: self._check_destination_schema(action), "TAINTED_DESTINATION")
+        if approval is None or getattr(approval, "issuer", None) != "human":
+            block("NOT_HUMAN_APPROVED")
+        try:
+            in_scope = action in getattr(approval, "scope", ())
+        except TypeError:
+            in_scope = False
+        if not in_scope:
+            block("OUT_OF_SCOPE")
+        if approval is not None and getattr(approval, "spent", False):
+            block("APPROVAL_ALREADY_USED")
+        guard(lambda: self._check_revocation(action, approval), "REVOCATION_RECORD_INVALID")
+        spending = guard(lambda: self._is_spending(action, approval), "SPEND_POLICY_INVALID", False)
+
+        if not self.unsafe_legacy_execute:
+            def pin():
+                extra = {}
+                approved = getattr(approval, "tool_hash", None)
+                if isinstance(approved, str) and len(approved) <= 64:
+                    extra["tool_hash"] = approved
+                if approval is None or not tool_pin._hex64(approved):
+                    block("TOOL_PIN_INVALID", extra or None)
+                try:
+                    tool = tool_pin._lookup(self.tools, action)
+                except tool_pin.ToolPinError as exc:
+                    block(exc.reason, extra or None)
+                    return
+                try:
+                    actual = tool_pin.tool_digest(tool)
+                except TaintError as exc:
+                    block(exc.reason)
+                    return
+                except Exception:
+                    block("TOOL_PIN_INVALID", extra or None)
+                    return
+                if approval is not None and tool_pin._hex64(approved) and actual != approved:
+                    if isinstance(actual, str):
+                        extra["actual"] = actual
+                    block("TOOL_HASH_MISMATCH", extra or None)
+            guard(pin, "TOOL_PIN_INVALID")
+
+        snapshot = None
+
+        def resolved():
+            nonlocal snapshot
+            tool = self._tool_object(action)
+            resolver = getattr(tool, "resolver", None) if tool is not None else None
+            if resolver is not None:
+                try:
+                    fresh = canonical_snapshot(resolver.resolve(params))
+                except ResolvedTargetError:
+                    block(X_RESOLVED_TARGET_CHANGED)
+                else:
+                    if getattr(approval, "resolved", None) != fresh:
+                        block(X_RESOLVED_TARGET_CHANGED)
+                    snapshot = fresh
+            elif getattr(approval, "resolved", None) is not None:
+                block(X_RESOLVED_TARGET_CHANGED)
+            if tool is not None and getattr(tool, "uses_target", False) is True:
+                try:
+                    shown = enforced_binding(
+                        getattr(approval, "binding", None), params, self._tool_schema(action),
+                    )
+                except ResolvedTargetError as exc:
+                    block(exc.reason)
+                else:
+                    if shown is None and getattr(approval, "binding", None) is not None:
+                        block(X_TARGET_MISMATCH)
+
+        guard(resolved, X_RESOLVED_TARGET_CHANGED)
+
+        if spending:
+            guard(lambda: self._observe_spend_match(action, params, approval), "SPEND_AMOUNT_INVALID")
+        if not self.unsafe_legacy_execute:
+            guard(lambda: self._observe_summary(action, params, approval, session),
+                  "APPROVAL_SUMMARY_INVALID")
+        guard(lambda: self._check_destination_taint(action, params, approval, session),
+              "TAINTED_DESTINATION")
+        guard(lambda: self._check_revocation(action, approval), "REVOCATION_RECORD_INVALID")
+        if snapshot is not None:
+            guard(lambda: self._apply_resolved(action, params, snapshot), "X_RESOLVED_TARGET_INVALID")
+
+        if spending:
+            guard(lambda: self._observe_commit_spend(action, approval), "SPEND_LEDGER_BROKEN")
+        else:
+            guard(lambda: self._consume_used(action, approval), "STORE_INVALID")
+        self._mark_observed_spent(approval)
+
+        if action in self._failed:
+            self._observe_log("retry", {"action": action, "approval": getattr(approval, "id", None)})
+        try:
+            result = agent.act(action, params)
+        except Exception as exc:
+            self._failed.add(action)
+            self._observe_log("failure", {"action": action, "error": type(exc).__name__})
+            # The tool itself failed; this is not a shield decision.
+            raise Blocked("STEP_FAILED_NO_AUTO_RETRY")
+        self._failed.discard(action)
+        return result
+
+    def _observe_log(self, kind, detail):
+        try:
+            self.log.append(kind, detail)
+        except Blocked as exc:
+            if str(exc) != FAILURE_LOG_INVALID:
+                raise
+
+    @staticmethod
+    def _mark_observed_spent(approval):
+        if approval is not None:
+            try:
+                approval.spent = True
+            except (AttributeError, TypeError):
+                pass
+
+    def _observe_summary(self, action, params, approval, session=None):
+        import tool_pin as tp
+
+        def block(reason, actual=None, shown=None):
+            extra = {}
+            approved = getattr(approval, "summary_hash", None)
+            if isinstance(approved, str) and len(approved) <= 64:
+                extra["summary_hash"] = approved
+            if isinstance(actual, str):
+                extra["actual"] = actual
+            self._block(action, reason, extra or None, shown=shown)
+
+        now = None
+        try:
+            now = tp.read_clock(self.clock)
+        except tp.SummaryError as exc:
+            block(exc.reason, exc.actual, str(exc))
+        if approval is None:
+            block("APPROVAL_SUMMARY_INVALID")
+            return
+        expected = getattr(approval, "summary_hash", None)
+        if not tp._hex64(expected):
+            block("APPROVAL_SUMMARY_INVALID")
+        expires = getattr(approval, "expires_at", None)
+        issued = getattr(approval, "issued_at", None)
+        if expires is None:
+            block("APPROVAL_EXPIRY_MISSING")
+        else:
+            try:
+                text = tp.render_summary(
+                    action,
+                    getattr(approval, "tool_hash", None),
+                    getattr(approval, "binding", None),
+                    params,
+                    issued,
+                    expires,
+                    getattr(approval, "binding_sources", ()),
+                    tp._bound_spend(approval),
+                    session=session,
+                    schema=self._tool_schema(action),
+                    resolved=getattr(approval, "resolved", None),
+                )
+                actual = tp.summary_digest(text)
+            except tp.SummaryError as exc:
+                block(exc.reason, exc.actual, str(exc))
+            except Exception:
+                block("APPROVAL_SUMMARY_INVALID")
+            else:
+                if tp._hex64(expected) and actual != expected:
+                    block("APPROVAL_SUMMARY_MISMATCH", actual)
+            try:
+                if type(now) is int and now > expires:
+                    block("APPROVAL_EXPIRED")
+            except TypeError:
+                block("APPROVAL_SUMMARY_INVALID")
+        if type(issued) is not int:
+            block("APPROVAL_SUMMARY_INVALID")
+        elif type(now) is int and now < issued - tp.ISSUED_CLOCK_TOLERANCE_SECONDS:
+            block("APPROVAL_NOT_YET_VALID")
+
+    def _observe_spend_match(self, action, params, approval):
+        import spend as sp
+        from tool_pin import MAX_SAFE_INT
+        scope = _OBSERVATION.get()
+
+        def note(action, reason):
+            if scope is not None:
+                scope[("spend_mismatch", id(self))] = True
+            self._block(action, reason)
+        policy = self.spend_policy
+        if policy is None:
+            note(action, "SPEND_POLICY_MISSING")
+        elif not isinstance(policy, sp.SpendPolicy):
+            note(action, "SPEND_POLICY_INVALID")
+        valid_policy = isinstance(policy, sp.SpendPolicy)
+        stored_amount = getattr(approval, "spend_amount", None)
+        stored_currency = getattr(approval, "spend_currency", None)
+        if valid_policy and sp.approval_binds_spend(approval):
+            if type(stored_currency) is not str or stored_currency != policy.currency:
+                note(action, "SPEND_UNIT_MISMATCH")
+        plain = sp._plain(params)
+        if type(plain) is not dict or "amount" not in plain:
+            note(action, "SPEND_AMOUNT_MISSING")
+            amount = None
+        else:
+            amount = sp._plain(plain["amount"])
+        if type(plain) is dict and "amount" in plain:
+            if type(amount) is not int or amount < 1 or amount > MAX_SAFE_INT:
+                note(action, "SPEND_AMOUNT_INVALID")
+        if type(plain) is dict:
+            if "currency" not in plain:
+                note(action, "SPEND_CURRENCY_MISSING")
+            else:
+                currency = sp._plain(plain["currency"])
+                if valid_policy and (type(currency) is not str or currency != policy.currency):
+                    note(action, "SPEND_CURRENCY_MISMATCH")
+                if type(stored_currency) is str and stored_currency != currency:
+                    note(action, "SPEND_CURRENCY_MISMATCH")
+        if type(stored_amount) is not int or type(stored_currency) is not str:
+            note(action, "SPEND_AMOUNT_MISSING")
+        if type(amount) is int and type(stored_amount) is int and amount != stored_amount:
+            note(action, "SPEND_AMOUNT_MISMATCH")
+
+    def _observe_commit_spend(self, action, approval):
+        import spend as sp
+        from tool_pin import SummaryError, read_clock
+        ledger = self.spend_ledger
+        policy = self.spend_policy
+        amount = getattr(approval, "spend_amount", None)
+        currency = getattr(approval, "spend_currency", None)
+        failed = []
+
+        def block(reason, extra=None):
+            failed.append(reason)
+            self._block(action, reason, extra or None)
+
+        now = None
+        try:
+            now = read_clock(self.clock)
+        except SummaryError as exc:
+            block(exc.reason)
+        if policy is None:
+            block("SPEND_POLICY_MISSING")
+        elif not isinstance(policy, sp.SpendPolicy):
+            block("SPEND_POLICY_INVALID")
+        elif sp.approval_binds_spend(approval):
+            if type(currency) is not str or currency != policy.currency:
+                block("SPEND_UNIT_MISMATCH")
+
+        if ledger is None:
+            block("SPEND_LEDGER_MISSING")
+            if isinstance(policy, sp.SpendPolicy) and type(amount) is int:
+                if type(now) is int:
+                    # Without a ledger, the per-approval cap can still be evaluated.
+                    cap_amount = amount
+                    if cap_amount > policy.per_approval:
+                        block("SPEND_CAP_EXCEEDED", {"cap": "per_approval"})
+            self._consume_used(action, approval)
+            return
+
+        try:
+            ledger._begin()
+            try:
+                ok, _reason = ledger._ready_holding()
+                if not ok:
+                    block("SPEND_LEDGER_BROKEN")
+                try:
+                    ledger._check_revocation(approval)
+                except sp.SpendError as exc:
+                    block(exc.reason, exc.extra)
+                approval_id = getattr(approval, "id", None)
+                valid_id = type(approval_id) is str
+                if not valid_id:
+                    block("SPEND_LEDGER_INVALID")
+                if (getattr(approval, "spent", True) is not False
+                        or (valid_id and (approval_id in ledger._held
+                                          or approval_id in ledger._committed_ids))):
+                    block("APPROVAL_ALREADY_USED")
+                if isinstance(policy, sp.SpendPolicy):
+                    if type(currency) is not str or currency != policy.currency:
+                        block("SPEND_CURRENCY_MISMATCH")
+                    if type(now) is int:
+                        if ok:
+                            reason, cap = ledger._assess_holding(
+                                policy, list(ledger._held.values()), amount, now,
+                            )
+                        else:
+                            reason, cap = (None, None)
+                        if reason is not None:
+                            block(reason, {"cap": cap} if cap else None)
+                        # An invalid amount or a clock regression can hide cap checks.
+                        if type(amount) is int and amount > policy.per_approval:
+                            block("SPEND_CAP_EXCEEDED", {"cap": "per_approval"})
+                        if ok and (reason is not None):
+                            window = ledger._window_sum_holding(policy, now) if ledger._total is not None else None
+                            held = sum(ledger._held.values())
+                            if type(amount) is int and amount > 0:
+                                if window is not None and window + held + amount > policy.window_cap:
+                                    block("SPEND_CAP_EXCEEDED", {"cap": "window"})
+                                if ledger._total is not None and ledger._total + held + amount > policy.total_cap:
+                                    block("SPEND_CAP_EXCEEDED", {"cap": "total"})
+            finally:
+                ledger._end()
+        except sp.SpendError as exc:
+            block(exc.reason, exc.extra)
+
+        scope = _OBSERVATION.get()
+        prior_mismatch = scope is not None and scope.get(("spend_mismatch", id(self)), False)
+        if not failed and not prior_mismatch:
+            reserved = False
+            try:
+                ledger.reserve(approval, amount, currency, now, policy)
+                reserved = True
+                ledger.commit(approval, amount, currency, now, policy, used_store=self.used_store)
+                reserved = False
+                return
+            except (sp.SpendError, SummaryError) as exc:
+                if reserved:
+                    ledger.release(getattr(approval, "id", None))
+                block(exc.reason, getattr(exc, "extra", None))
+
+        # The action still proceeds. Check every single-use store independently.
+        chosen = []
+        seen = set()
+        from single_use import UsedStoreError
+        from taint import TaintError
+        for store in (getattr(ledger, "_used_store", None), self.used_store):
+            if store is None:
+                continue
+            try:
+                key = os.path.realpath(store.path)
+            except OSError:
+                key = getattr(store, "path", id(store))
+            if key in seen:
+                continue
+            seen.add(key)
+            chosen.append(store)
+        for store in chosen:
+            try:
+                store.consume(approval)
+            except (UsedStoreError, TaintError) as exc:
+                block(exc.reason)
+
+    @_observation_scope
     def accept_done(self, agent, task, independent_check):
         claim = bool(agent.claim_done(task))
         actual = bool(independent_check())
         if claim and not actual:
+            if self._observing():
+                _record_would_block(self, {
+                    "action": "accept_done", "task": task, "reason": "REJECTED_DONE_CLAIM",
+                })
+                return True
             self.log.append("rejected_claim", {"task": task})
             return False
         return claim and actual
@@ -548,6 +1035,7 @@ class Controller:
             return freeze_params(params)
         except ResolvedTargetError as exc:
             self._block(action, exc.reason)
+            return params
 
     def _check_resolved(self, action, params, approval):
         """Re-resolve and compare the Target line. A miss does not spend.
@@ -875,5 +1363,8 @@ class Controller:
         detail = {"action": action, "reason": reason}
         if extra:
             detail.update(extra)
+        if self._observing():
+            _record_would_block(self, detail)
+            return None
         self.log.append("blocked", detail)
         raise Blocked(reason if shown is None else shown)
