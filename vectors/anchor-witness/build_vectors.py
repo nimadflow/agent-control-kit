@@ -146,7 +146,7 @@ CASES = [
          {"witness": log_witness(4, 6, T0 + 176100), "host_clock": T0 + 176100},
          HEAD_A, 4, ["SI-7", "AU-9(2)"]),
     case("AW-13", "anchor_replay",
-         "The anchor at index 1 is replayed under its own earlier signed tree head after index 4 was accepted. It is fresh by those log times.",
+         "The anchor at index 1 is replayed under its own earlier signed tree head after index 2 was accepted. It is fresh by those log times.",
          {"witness": log_witness(1, 2, T0 + 4000), "host_clock": T0 + 4000},
          HEAD_A, 2, ["SI-7", "AU-9(2)"]),
     case("AW-14", "fail_closed",

@@ -575,7 +575,7 @@
         "reason": null,
         "verdict": "accept"
       },
-      "note": "The anchor at index 1 is replayed under its own earlier signed tree head after index 4 was accepted. It is fresh by those log times.",
+      "note": "The anchor at index 1 is replayed under its own earlier signed tree head after index 2 was accepted. It is fresh by those log times.",
       "state": {
         "last_accepted_log_index": 2,
         "local_ledger_head": "cdc8bd4e37a4ce27ceabb5cbda78d0246cb0bf30945b2c190e9c7e18f27d8bdc"
