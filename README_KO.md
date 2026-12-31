@@ -253,6 +253,13 @@ python3 -I -S vectors/resolved-target/run_vectors.py
 python3 -I -S vectors/anchor-witness/run_vectors.py
 ```
 
+[양자내성암호(PQC) 준비 벡터](vectors/pqc-readiness/README.md)는 선언된 서명 및 키 교환 알고리즘을 2026년 12월 30일 미국 정부 공동 성명과 대조해 분류합니다. 알고리즘 메타데이터만 확인하며 실제 암호 서명을 검증하지는 않습니다. 각 결과에는 2026년 12월 30일에 갱신된 NIST 암호 알고리즘 전환 상태와 날짜도 함께 표시합니다.
+
+```sh
+python3 -I -S vectors/pqc-readiness/run_vectors.py
+```
+
+
 ## 사람 승인 적합성 벡터 (HAP-001..HAP-107)
 
 "사람이 위임 사슬 옆의 최종 행동 그 자체를 승인했는가"를 확인하는 벡터입니다. 뒤 버전이 앞 버전을 대체하지 않으며, 앞 버전 파일도 그대로 남아 계속 돌릴 수 있습니다.

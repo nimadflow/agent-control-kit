@@ -1,0 +1,2369 @@
+{
+  "cases": [
+    {
+      "description": "DSA for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-01",
+      "path": {
+        "algorithm": "DSA",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ssh-dss for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-02",
+      "path": {
+        "algorithm": "ssh-dss",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "IKE-group-22 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "FFDH_MQV_FIPS186_DISALLOWED_NOW",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "disallowed"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-03",
+      "path": {
+        "algorithm": "IKE-group-22",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "IKE-group-23 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "FFDH_MQV_FIPS186_DISALLOWED_NOW",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "disallowed"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-04",
+      "path": {
+        "algorithm": "IKE-group-23",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "IKE-group-24 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "FFDH_MQV_FIPS186_DISALLOWED_NOW",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "disallowed"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-05",
+      "path": {
+        "algorithm": "IKE-group-24",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "BLS12-381 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-06",
+      "path": {
+        "algorithm": "BLS12-381",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "BN254 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-07",
+      "path": {
+        "algorithm": "BN254",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "pairing-based for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-08",
+      "path": {
+        "algorithm": "pairing-based",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "pairing-based for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-09",
+      "path": {
+        "algorithm": "pairing-based",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ECDH P-256 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-10",
+      "path": {
+        "algorithm": "ECDH P-256",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "X25519 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-11",
+      "path": {
+        "algorithm": "X25519",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ECDH secp256k1 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-12",
+      "path": {
+        "algorithm": "ECDH secp256k1",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ECDSA P-256 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-13",
+      "path": {
+        "algorithm": "ECDSA P-256",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-14",
+      "path": {
+        "algorithm": "Ed25519",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ES256 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-15",
+      "path": {
+        "algorithm": "ES256",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "secp256r1 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-16",
+      "path": {
+        "algorithm": "secp256r1",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ed_25519 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-17",
+      "path": {
+        "algorithm": "ed_25519",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-7 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-18",
+      "path": {
+        "algorithm": -7,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-8 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "listed",
+      "id": "PQC-19",
+      "path": {
+        "algorithm": -8,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-44 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-20",
+      "path": {
+        "algorithm": "ML-DSA-44",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-65 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-21",
+      "path": {
+        "algorithm": "ML-DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-87 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-22",
+      "path": {
+        "algorithm": "ML-DSA-87",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-48 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-23",
+      "path": {
+        "algorithm": -48,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-49 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-24",
+      "path": {
+        "algorithm": -49,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-50 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-25",
+      "path": {
+        "algorithm": -50,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "SLH-DSA-SHA2-128s for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-26",
+      "path": {
+        "algorithm": "SLH-DSA-SHA2-128s",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "SLH-DSA-SHA2-256f for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-27",
+      "path": {
+        "algorithm": "SLH-DSA-SHA2-256f",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "SLH-DSA-SHAKE-192s for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-28",
+      "path": {
+        "algorithm": "SLH-DSA-SHAKE-192s",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "SLH-DSA-SHAKE-128f for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-29",
+      "path": {
+        "algorithm": "SLH-DSA-SHAKE-128f",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-KEM-512 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-30",
+      "path": {
+        "algorithm": "ML-KEM-512",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ML-KEM-768 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-31",
+      "path": {
+        "algorithm": "ML-KEM-768",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ML-KEM-1024 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-32",
+      "path": {
+        "algorithm": "ML-KEM-1024",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "Ed25519 and ML-DSA-65, both required",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "NONE",
+        "reason": "HYBRID_REQUIRES_ALL",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-33",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-DSA-65"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ECDSA P-256 and SLH-DSA, both required",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "ECDSA P-256",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "SLH-DSA-SHA2-128s",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "NONE",
+        "reason": "HYBRID_REQUIRES_ALL",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-34",
+      "path": {
+        "hybrid": {
+          "components": [
+            "ECDSA P-256",
+            "SLH-DSA-SHA2-128s"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "X25519 and ML-KEM-768, both required",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "X25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-KEM-768",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "NONE",
+        "reason": "HYBRID_REQUIRES_ALL",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-35",
+      "path": {
+        "hybrid": {
+          "components": [
+            "X25519",
+            "ML-KEM-768"
+          ],
+          "require_all": true
+        },
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ECDH P-256 and ML-KEM-1024, both required",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "ECDH P-256",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-KEM-1024",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "NONE",
+        "reason": "HYBRID_REQUIRES_ALL",
+        "status": "PQC_READY"
+      },
+      "group": "positive",
+      "id": "PQC-36",
+      "path": {
+        "hybrid": {
+          "components": [
+            "ECDH P-256",
+            "ML-KEM-1024"
+          ],
+          "require_all": true
+        },
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "P-384 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-37",
+      "path": {
+        "algorithm": "P-384",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "P-521 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-38",
+      "path": {
+        "algorithm": "P-521",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ECDSA P-384 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-39",
+      "path": {
+        "algorithm": "ECDSA P-384",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ES512 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-40",
+      "path": {
+        "algorithm": "ES512",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ECDH P-384 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-41",
+      "path": {
+        "algorithm": "ECDH P-384",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ECDHE-P-521 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "positive",
+      "id": "PQC-42",
+      "path": {
+        "algorithm": "ECDHE-P-521",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "Hybrid verifier accepts either component alone",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "HYBRID_NOT_STRICT",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-43",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-DSA-65"
+          ],
+          "require_all": false
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid key exchange does not require both components",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "X25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-KEM-768",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "HYBRID_NOT_STRICT",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-44",
+      "path": {
+        "hybrid": {
+          "components": [
+            "X25519",
+            "ML-KEM-768"
+          ],
+          "require_all": false
+        },
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "ML-DSA-65 is primary but the verifier still accepts Ed25519 alone",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            },
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "CLASSICAL_FALLBACK_ACCEPTED",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-45",
+      "path": {
+        "accepted_algorithms": [
+          "Ed25519"
+        ],
+        "algorithm": "ML-DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "P-384 is primary but the verifier still accepts DSA",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "P-384",
+              "status": "approved"
+            },
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "DSA",
+              "status": "review_required"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-46",
+      "path": {
+        "accepted_algorithms": [
+          "Ed25519",
+          "DSA"
+        ],
+        "algorithm": "P-384",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-65 with another post-quantum alternative",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "components": [
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            },
+            {
+              "algorithm": "SLH-DSA-SHA2-128s",
+              "status": "approved"
+            }
+          ],
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "NONE",
+        "reason": "NIST_PQC_STANDARD",
+        "status": "PQC_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-47",
+      "path": {
+        "accepted_algorithms": [
+          "SLH-DSA-SHA2-128s"
+        ],
+        "algorithm": "ML-DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Two classical signatures do not make a post-quantum hybrid",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ECDSA P-256",
+              "status": "deprecated"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-48",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ECDSA P-256"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid declaration with only interim curves",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "components": [
+            {
+              "algorithm": "P-384",
+              "status": "approved"
+            },
+            {
+              "algorithm": "P-521",
+              "status": "approved"
+            }
+          ],
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "HYBRID_WITHOUT_PQC",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "downgrade",
+      "id": "PQC-49",
+      "path": {
+        "hybrid": {
+          "components": [
+            "P-384",
+            "P-521"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid retains DSA",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "components": [
+            {
+              "algorithm": "DSA",
+              "status": "review_required"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "downgrade",
+      "id": "PQC-50",
+      "path": {
+        "hybrid": {
+          "components": [
+            "DSA",
+            "ML-DSA-65"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "A key encapsulation algorithm cannot be a signature component",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-KEM-768",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "PURPOSE_MISMATCH",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "downgrade",
+      "id": "PQC-51",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-KEM-768"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid contains an unknown component",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "components": [
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            },
+            {
+              "algorithm": "unknown-algorithm",
+              "status": "review_required"
+            }
+          ],
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "downgrade",
+      "id": "PQC-52",
+      "path": {
+        "hybrid": {
+          "components": [
+            "ML-DSA-65",
+            "unknown-algorithm"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "HMAC-SHA256 for symmetric",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "SYMMETRIC_NOT_IN_PUBLIC_KEY_TRANSITION",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "not_applicable"
+        },
+        "priority": "NONE",
+        "reason": "SYMMETRIC_NOT_NAMED",
+        "status": "NOT_LISTED"
+      },
+      "group": "scope",
+      "id": "PQC-53",
+      "path": {
+        "algorithm": "HMAC-SHA256",
+        "purpose": "symmetric"
+      }
+    },
+    {
+      "description": "AES-256-GCM for symmetric",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "SYMMETRIC_NOT_IN_PUBLIC_KEY_TRANSITION",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "not_applicable"
+        },
+        "priority": "NONE",
+        "reason": "SYMMETRIC_NOT_NAMED",
+        "status": "NOT_LISTED"
+      },
+      "group": "scope",
+      "id": "PQC-54",
+      "path": {
+        "algorithm": "AES-256-GCM",
+        "purpose": "symmetric"
+      }
+    },
+    {
+      "description": "RSA-PSS for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "RSA_NOT_NAMED_REVIEW",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "scope",
+      "id": "PQC-55",
+      "path": {
+        "algorithm": "RSA-PSS",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "-257 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "RSA_NOT_NAMED_REVIEW",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "scope",
+      "id": "PQC-56",
+      "path": {
+        "algorithm": -257,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ECDH for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNSPECIFIED",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "scope",
+      "id": "PQC-57",
+      "path": {
+        "algorithm": "ECDH",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "none for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-58",
+      "path": {
+        "algorithm": "none",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": " for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-59",
+      "path": {
+        "algorithm": "",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-60",
+      "path": {
+        "algorithm": "ML-DSA",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-999 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-61",
+      "path": {
+        "algorithm": "ML-DSA-999",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519+ML-DSA-65 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-62",
+      "path": {
+        "algorithm": "Ed25519+ML-DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-65-fake for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-63",
+      "path": {
+        "algorithm": "ML-DSA-65-fake",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Dilithium3 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-64",
+      "path": {
+        "algorithm": "Dilithium3",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519\n for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-65",
+      "path": {
+        "algorithm": "Ed25519\n",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML\u2011DSA-65 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-66",
+      "path": {
+        "algorithm": "ML\u2011DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-KEM-768 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "PURPOSE_MISMATCH",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-67",
+      "path": {
+        "algorithm": "ML-KEM-768",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "ML-DSA-65 for key_exchange",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "PURPOSE_MISMATCH",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-68",
+      "path": {
+        "algorithm": "ML-DSA-65",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "X25519 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "PURPOSE_MISMATCH",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-69",
+      "path": {
+        "algorithm": "X25519",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "HMAC-SHA256 for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "MEDIUM",
+        "reason": "ALGORITHM_UNKNOWN",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-70",
+      "path": {
+        "algorithm": "HMAC-SHA256",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "True for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-71",
+      "path": {
+        "algorithm": true,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "None for signature",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-72",
+      "path": {
+        "algorithm": null,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Missing algorithm",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_STATUS_UNKNOWN",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-73",
+      "path": {
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Missing purpose",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-74",
+      "path": {
+        "algorithm": "ML-DSA-65"
+      }
+    },
+    {
+      "description": "Unknown purpose",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-75",
+      "path": {
+        "algorithm": "ML-DSA-65",
+        "purpose": "other"
+      }
+    },
+    {
+      "description": "Both algorithm and hybrid are declared",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            },
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-76",
+      "path": {
+        "algorithm": "ML-DSA-65",
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-DSA-65"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Unknown field could hide a fallback",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-77",
+      "path": {
+        "algorithm": "ML-DSA-65",
+        "fallback": [
+          "Ed25519"
+        ],
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid with one component",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-78",
+      "path": {
+        "hybrid": {
+          "components": [
+            "ML-DSA-65"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid with duplicate aliases",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "components": [
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            },
+            {
+              "algorithm": "ml_dsa_65",
+              "status": "approved"
+            }
+          ],
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-79",
+      "path": {
+        "hybrid": {
+          "components": [
+            "ML-DSA-65",
+            "ml_dsa_65"
+          ],
+          "require_all": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid without require_all",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-80",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-DSA-65"
+          ]
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Hybrid require_all is a string",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "components": [
+            {
+              "algorithm": "Ed25519",
+              "status": "deprecated"
+            },
+            {
+              "algorithm": "ML-DSA-65",
+              "status": "approved"
+            }
+          ],
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-81",
+      "path": {
+        "hybrid": {
+          "components": [
+            "Ed25519",
+            "ML-DSA-65"
+          ],
+          "require_all": "true"
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Context flag is not a boolean",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-82",
+      "path": {
+        "algorithm": "Ed25519",
+        "context": {
+          "trust": "yes"
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Accepted algorithms is not a list",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NIST_PQC_TARGET",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "fail_closed",
+      "id": "PQC-83",
+      "path": {
+        "accepted_algorithms": "Ed25519",
+        "algorithm": "ML-DSA-65",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 path marked trust",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "HIGH",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "priority",
+      "id": "PQC-84",
+      "path": {
+        "algorithm": "Ed25519",
+        "context": {
+          "trust": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 path marked internet_facing",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "HIGH",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "priority",
+      "id": "PQC-85",
+      "path": {
+        "algorithm": "Ed25519",
+        "context": {
+          "internet_facing": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 path marked long_term",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "HIGH",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "priority",
+      "id": "PQC-86",
+      "path": {
+        "algorithm": "Ed25519",
+        "context": {
+          "long_term": true
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "DSA is immediate even for an internal path",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-01-01",
+          "basis": "NOT_NAMED_ON_TRANSITIONS_PAGE",
+          "note": "The transitions page does not name this algorithm. The 2032 date is the planned general disallowance of quantum-vulnerable public-key algorithms.",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "priority": "IMMEDIATE",
+        "reason": "STATEMENT_MITIGATE_IMMEDIATELY",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "priority",
+      "id": "PQC-87",
+      "path": {
+        "algorithm": "DSA",
+        "context": {
+          "trust": false
+        },
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 on 2027-12-31 is still deprecated",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2027-12-31",
+          "basis": "ECC_BELOW_384_DEPRECATED_NOW",
+          "disallowed_after": "2027-12-31",
+          "legacy_exception_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "nist_transition",
+      "id": "PQC-88",
+      "path": {
+        "algorithm": "Ed25519",
+        "as_of": "2027-12-31",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 on 2028-01-01 is disallowed",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2028-01-01",
+          "basis": "ECC_BELOW_384_DISALLOWED_AFTER_2027_12_31",
+          "exception": "legacy verification and key recomputation for information already protected",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "disallowed"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "nist_transition",
+      "id": "PQC-89",
+      "path": {
+        "algorithm": "Ed25519",
+        "as_of": "2028-01-01",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "Ed25519 legacy verification on 2028-01-01",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2028-01-01",
+          "basis": "ECC_BELOW_384_LEGACY_VERIFICATION_ONLY",
+          "disallowed_after": "2027-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "legacy_exception"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "nist_transition",
+      "id": "PQC-90",
+      "path": {
+        "algorithm": "Ed25519",
+        "as_of": "2028-01-01",
+        "legacy_verification": true,
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "P-256 key exchange on 2028-01-01 is disallowed",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2028-01-01",
+          "basis": "ECC_BELOW_384_DISALLOWED_AFTER_2027_12_31",
+          "exception": "legacy verification and key recomputation for information already protected",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "disallowed"
+        },
+        "priority": "MEDIUM",
+        "reason": "STATEMENT_ACCELERATED_MIGRATION",
+        "status": "PQC_NOT_READY"
+      },
+      "group": "nist_transition",
+      "id": "PQC-91",
+      "path": {
+        "algorithm": "ECDH P-256",
+        "as_of": "2028-01-01",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "RSA on 2028-12-31 is not yet deprecated",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2028-12-31",
+          "basis": "QUANTUM_VULNERABLE_NOT_YET_DEPRECATED",
+          "deprecated_after": "2028-12-31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "approved"
+        },
+        "priority": "MEDIUM",
+        "reason": "RSA_NOT_NAMED_REVIEW",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "nist_transition",
+      "id": "PQC-92",
+      "path": {
+        "algorithm": "RSA",
+        "as_of": "2028-12-31",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "RSA on 2029-01-01 is deprecated",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2029-01-01",
+          "basis": "QUANTUM_VULNERABLE_DEPRECATED_AFTER_2028_12_31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "MEDIUM",
+        "reason": "RSA_NOT_NAMED_REVIEW",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "nist_transition",
+      "id": "PQC-93",
+      "path": {
+        "algorithm": "RSA",
+        "as_of": "2029-01-01",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "RSA on 2033-01-01 is planned to be disallowed",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2033-01-01",
+          "basis": "QUANTUM_VULNERABLE_PLANNED_DISALLOWED_AFTER_2032_12_31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "planned_disallowed"
+        },
+        "priority": "MEDIUM",
+        "reason": "RSA_NOT_NAMED_REVIEW",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "nist_transition",
+      "id": "PQC-94",
+      "path": {
+        "algorithm": "RSA",
+        "as_of": "2033-01-01",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "P-384 on 2029-01-01 is deprecated",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2029-01-01",
+          "basis": "QUANTUM_VULNERABLE_DEPRECATED_AFTER_2028_12_31",
+          "planned_disallowed_after": "2032-12-31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "deprecated"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "nist_transition",
+      "id": "PQC-95",
+      "path": {
+        "algorithm": "P-384",
+        "as_of": "2029-01-01",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "P-521 on 2033-01-01 is planned to be disallowed",
+      "expected": {
+        "nist_transition": {
+          "as_of": "2033-01-01",
+          "basis": "QUANTUM_VULNERABLE_PLANNED_DISALLOWED_AFTER_2032_12_31",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "planned_disallowed"
+        },
+        "priority": "PLAN",
+        "reason": "INTERIM_P384_P521",
+        "status": "INTERIM_OK"
+      },
+      "group": "nist_transition",
+      "id": "PQC-96",
+      "path": {
+        "algorithm": "ECDH P-521",
+        "as_of": "2033-01-01",
+        "purpose": "key_exchange"
+      }
+    },
+    {
+      "description": "Invalid as_of date",
+      "expected": {
+        "nist_transition": {
+          "basis": "METADATA_INVALID",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "nist_transition",
+      "id": "PQC-97",
+      "path": {
+        "algorithm": "Ed25519",
+        "as_of": "2027-13-01",
+        "purpose": "signature"
+      }
+    },
+    {
+      "description": "legacy_verification is not a boolean",
+      "expected": {
+        "nist_transition": {
+          "basis": "METADATA_INVALID",
+          "source": "NIST Cryptographic Algorithm Transitions, updated 2026-12-30",
+          "status": "review_required"
+        },
+        "reason": "METADATA_INVALID",
+        "status": "REVIEW_REQUIRED"
+      },
+      "group": "nist_transition",
+      "id": "PQC-98",
+      "path": {
+        "algorithm": "Ed25519",
+        "legacy_verification": "yes",
+        "purpose": "signature"
+      }
+    }
+  ],
+  "profile": "pqc-readiness/1",
+  "source": "ODNI, ONCD, NSA, CISA and NIST, USG Follow-Up Joint Statement on Post-Quantum Cryptography, 2026-12-30; NIST Cryptographic Algorithm Transitions, updated 2026-12-30"
+}

@@ -164,6 +164,7 @@ Counts below are the files and published cases currently in this repository.
 | Single use | `vectors/single-use/` | 5 | 19 vectors | `python3 -I -S run_single_use.py` and `python3 -I -S vectors/single-use/run_vectors.py` |
 | Resolved target | `vectors/resolved-target/` | 5 | 16 vectors | `python3 -I -S run_resolved_target.py` and `python3 -I -S vectors/resolved-target/run_vectors.py` |
 | Anchor and witness | `vectors/anchor-witness/` | 6 | 16 vectors | `python3 -I -S vectors/anchor-witness/run_vectors.py` |
+| PQC readiness | `vectors/pqc-readiness/` | 6 | 98 vectors | `python3 -I -S vectors/pqc-readiness/run_vectors.py` |
 | Human approval v1 | `vectors/human-approval/` | 12 (v1 and v2 share this folder) | 6 (HAP-001..HAP-006) | `python3 vectors/human-approval/run_vectors.py` |
 | Human approval v2 | `vectors/human-approval/` | 12 (v1 and v2 share this folder) | 9 (HAP-001..HAP-009) | `python3 vectors/human-approval/run_vectors_v2.py` |
 | Human approval v3 | `vectors/human-approval/v3/` | 17 | 41 (HAP-001..HAP-041) | `python3 vectors/human-approval/v3/run_vectors_v3_2.py` |
@@ -385,6 +386,13 @@ The vectors in `vectors/anchor-witness/` check an anchor in a local fake transpa
 ```sh
 python3 -I -S vectors/anchor-witness/run_vectors.py
 ```
+
+The [PQC readiness vectors](vectors/pqc-readiness/README.md) classify declared signature and key-exchange algorithms against the US Government joint statement of December 30, 2026. The check reads algorithm metadata only and does not verify cryptographic signatures. Each result also reports the NIST Cryptographic Algorithm Transitions status and dates updated on December 30, 2026.
+
+```sh
+python3 -I -S vectors/pqc-readiness/run_vectors.py
+```
+
 
 ```sh
 python3 -I -S run_single_use.py
