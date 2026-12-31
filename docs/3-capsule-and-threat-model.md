@@ -66,7 +66,7 @@ Limits that stay in force.
 
 - [docs/ARCHITECTURE_AND_PRIVACY_V1.md](ARCHITECTURE_AND_PRIVACY_V1.md) records that blocks and failures go into the hash-chained log, and that a receipt for allowed runs is not in kit v0.1.0 yet.
 - A fresh object still accepts a log, store, or ledger cut back to an earlier valid prefix unless a recorded witness head is checked. A missing or malformed witness fails closed. `run_audit.py` checks that case.
-- Someone with write access to a log file can rewrite it. An external anchor can make a later change detectable. It does not by itself prevent the rewrite. Published anchors in this tree include hash lists under `anchors/` and a Rekor log index cited on the public verify page. This note does not re-verify those external records.
+- Someone with write access to a log file can rewrite it. An external anchor can make a later change detectable. It does not by itself prevent the rewrite. Published anchors in this tree include hash lists under `anchors/` and a Rekor log index cited on the public verify page. This note does not re-verify those published records. The anchor and witness vectors under `vectors/anchor-witness/` re-verify anchors offline against a local fake transparency log. They check the inclusion proof against the signed tree head, require the pinned log key, compare the anchored head with the local ledger head, measure freshness from the log times instead of the host clock, and reject a log index lower than the newest accepted index. They do not contact a real log.
 
 ## Explicit Threat Model Scope
 

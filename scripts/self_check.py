@@ -43,7 +43,7 @@ CHECKS = [
     ("harness", "resolved target", ".", ["run_resolved_target.py"], True),
 ]
 for _d in ("tool-pin", "approval-summary", "summary-chars", "read-taint",
-           "spend-cap", "revocation", "single-use", "resolved-target"):
+           "spend-cap", "revocation", "single-use", "resolved-target", "anchor-witness"):
     CHECKS.append(("vectors", "%s vectors" % _d, ".",
                    ["vectors/%s/run_vectors.py" % _d], True))
 CHECKS += [
@@ -85,6 +85,7 @@ SUMS = [
     "vectors/single-use/SHA256SUMS.txt",
     "vectors/resolved-target/SHA256SUMS.txt",
     "anchors/2026-12-15/SHA256SUMS.txt",
+    "vectors/anchor-witness/SHA256SUMS.txt",
 ]
 
 
