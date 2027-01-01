@@ -84,7 +84,7 @@ Provide only metadata, never private keys. Exit code 0 means every path is `PQC_
 python3 -I -S vectors/pqc-readiness/run_vectors.py
 ~~~
 
-`pqc_readiness_vectors.json` contains 87 synthetic cases covering positive classifications, listed algorithms, hybrid downgrades, fallbacks, out-of-scope algorithms, malformed metadata and priorities. The runner also rebuilds the vectors in memory, checks mutations of the hybrid cases, tests the command line and verifies the checksums. Its deliberately weak comparison model accepts any declaration that merely mentions a post-quantum name; the runner confirms that this suite distinguishes the two.
+`pqc_readiness_vectors.json` contains 98 synthetic cases covering positive classifications, listed algorithms, hybrid downgrades, fallbacks, out-of-scope algorithms, malformed metadata and priorities. The runner also rebuilds the vectors in memory, checks mutations of the hybrid cases, tests the command line and verifies the checksums. Its deliberately weak comparison model accepts any declaration that merely mentions a post-quantum name; the runner confirms that this suite distinguishes the two.
 
 The self-check runs this suite, and CI runs the self-check. To rebuild the JSON and checksums after an intentional change:
 
