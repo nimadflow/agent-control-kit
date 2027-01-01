@@ -47,6 +47,8 @@ The positive controls have the same shape as the negative cases. AW-03 is the ol
 - Host clock rollback, AW-08. SI-7 covers the integrity check. Measuring freshness from the log times keeps a rolled-back host clock from making a stale anchor look fresh.
 - Anchor replay, AW-10 and AW-13. SI-7 covers the check that the newest accepted log index never decreases. AU-9(2) covers keeping the audit record from being replaced by an older valid copy.
 
+The [control mapping](control_mapping.md) lists the expected verdict, reason code and canonical control tags for every vector, alongside the cases where the overlay draft differs.
+
 ## Negative control
 
 `naive_verify` in `anchor_verify.py` is a deliberately weak verifier. It trusts the key named in the evidence, accepts a witness from a second device under the same administrator, measures freshness with the host clock, and does not check that the log index moves forward. It still checks the tree head signature, the inclusion proof, and the ledger head.
